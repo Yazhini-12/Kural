@@ -1,0 +1,435 @@
+
+/* =====================================
+   1. GLOBAL RESET
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.registration-page {
+    width: 100%;
+    min-height: 100vh;
+    background: #ff6b00;
+    color: #343434;
+    font-family: Arial, sans-serif;
+}
+
+
+/* =====================================
+   2. HEADER
+===================================== */
+
+.registration-header {
+    width: 100%;
+    height: 85px;
+    padding: 0 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #ff6b00;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.registration-logo {
+    font-size: 27px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+
+.registration-logo span {
+    color: #343434;
+    margin: 0 5px;
+}
+
+.registration-back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    border: none;
+    background: transparent;
+
+    color: #ffffff;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+
+/* =====================================
+   3. MAIN SECTION
+===================================== */
+
+.registration-main {
+    width: 100%;
+    min-height: calc(100vh - 85px);
+    padding: 45px 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #ff6b00;
+}
+
+
+/* =====================================
+   4. REGISTRATION CARD
+===================================== */
+
+.registration-card {
+    position: relative;
+
+    width: 100%;
+    max-width: 490px;
+
+    padding: 38px 42px;
+
+    background: #ffffff;
+    border: 1px solid #e6e6e6;
+    border-radius: 12px;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+
+/* =====================================
+   5. ICON
+===================================== */
+
+.registration-icon {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 20px;
+
+    border-radius: 12px;
+
+    background: #f1f1f1;
+    color: #343434;
+}
+
+.officer-registration-icon {
+    background: #f1f1f1;
+    color: #343434;
+}
+
+
+/* =====================================
+   6. HEADINGS
+===================================== */
+
+.registration-tamil-heading {
+    color: #555555;
+    font-size: 17px;
+    font-weight: 600;
+
+    margin-bottom: 7px;
+}
+
+.registration-title {
+    color: #343434;
+    font-size: 27px;
+    font-weight: 700;
+
+    margin-bottom: 9px;
+}
+
+.registration-subtitle {
+    color: #777777;
+    font-size: 14px;
+    line-height: 1.6;
+
+    margin-bottom: 27px;
+}
+
+
+/* =====================================
+   7. FORM FIELDS
+===================================== */
+
+.registration-field {
+    width: 100%;
+    margin-bottom: 19px;
+}
+
+.registration-field label {
+    display: block;
+
+    color: #343434;
+    font-size: 14px;
+    font-weight: 600;
+
+    margin-bottom: 9px;
+}
+
+
+/* =====================================
+   8. INPUT WRAPPER
+===================================== */
+
+.registration-input-wrapper {
+    position: relative !important;
+
+    width: 100%;
+    height: 49px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+    padding: 0 13px;
+
+    background: #ffffff;
+
+    border: 1px solid #dedfd8;
+    border-radius: 7px;
+
+    color: #899187;
+
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+}
+
+.registration-input-wrapper:focus-within {
+    border-color: #343434;
+}
+
+
+/* =====================================
+   9. INPUT ELEMENT
+===================================== */
+
+.registration-input-wrapper input {
+    flex: 1;
+
+    width: 0;
+    min-width: 0;
+    height: 100%;
+
+    padding: 0;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: #343434;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.registration-input-wrapper input::placeholder {
+    color: #a7aaa3;
+    font-size: 13px;
+}
+
+
+/* =====================================
+   10. PHONE COUNTRY CODE
+===================================== */
+
+.country-code {
+    flex-shrink: 0;
+
+    font-size: 14px;
+    color: #59665a;
+
+    border-right: 1px solid #dedfd8;
+    padding-right: 11px;
+}
+
+
+/* =====================================
+   11. PASSWORD EYE ICON
+===================================== */
+
+.registration-input-wrapper .password-toggle {
+    position: absolute !important;
+
+    right: 8px !important;
+    top: 50% !important;
+
+    transform: translateY(-50%) !important;
+
+    width: 34px !important;
+    min-width: 34px !important;
+    max-width: 34px !important;
+
+    height: 35px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    flex-shrink: 0;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: none !important;
+    border-radius: 4px;
+
+    background: transparent !important;
+
+    color: #899187;
+
+    cursor: pointer;
+
+    z-index: 10;
+}
+
+.registration-input-wrapper .password-toggle:hover {
+    color: #343434;
+}
+
+/* Reserve space for the eye icon */
+
+.registration-input-wrapper:has(.password-toggle) input {
+    padding-right: 38px;
+}
+
+
+/* =====================================
+   12. FIELD DESCRIPTION
+===================================== */
+
+.registration-field small {
+    display: block;
+
+    margin-top: 7px;
+
+    color: #8a8f84;
+    font-size: 11px;
+}
+
+
+/* =====================================
+   13. REGISTER BUTTON
+===================================== */
+
+.registration-submit {
+    position: relative;
+
+    width: 100%;
+    height: 49px;
+
+    margin-top: 9px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: #343434;
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.registration-submit:hover {
+    background: #222222;
+}
+
+.registration-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+
+/* =====================================
+   14. LOGIN LINK
+===================================== */
+
+.registration-login {
+    margin-top: 24px;
+
+    text-align: center;
+
+    color: #777777;
+    font-size: 13px;
+}
+
+.registration-login a {
+    color: #343434;
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.registration-login a:hover {
+    text-decoration: underline;
+}
+
+
+/* =====================================
+   15. RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 600px) {
+
+    .registration-header {
+        height: 70px;
+        padding: 0 5%;
+    }
+
+    .registration-logo {
+        font-size: 23px;
+    }
+
+    .registration-main {
+        min-height: calc(100vh - 70px);
+        padding: 25px 15px;
+        align-items: flex-start;
+    }
+
+    .registration-card {
+        padding: 28px 22px;
+    }
+
+    .registration-title {
+        font-size: 23px;
+    }
+
+    .registration-subtitle {
+        font-size: 13px;
+    }
+
+    .registration-field label {
+        font-size: 13px;
+    }
+
+}
+
+
+/* =====================================
+   16. SMALL MOBILE SCREENS
+===================================== */
+
+@media (max-width: 360px) {
+
+    .registration-card {
+        padding: 25px 17px;
+    }
+
+    .registration-logo {
+        font-size: 21px;
+    }
+
+    .registration-back {
+        font-size: 13px;
+    }
+
+}

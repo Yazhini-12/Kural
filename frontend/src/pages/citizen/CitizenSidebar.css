@@ -1,0 +1,305 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.citizen-sidebar {
+  width: 265px;
+  min-width: 265px;
+  min-height: 100vh;
+
+  background: #fff;
+  border-right: 1px solid #ebe8e1;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 25px 17px 15px;
+
+  font-family: "Inter", "Noto Sans Tamil", sans-serif;
+}
+
+
+/* LOGO */
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 4px 8px 25px;
+  border-bottom: 1px solid #efede8;
+}
+
+.logo-symbol {
+  width: 43px;
+  height: 43px;
+
+  border: 1.5px solid #a58a60;
+  border-radius: 50%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: #967748;
+  font-family: "Noto Sans Tamil", sans-serif;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.logo-name h2 {
+  font-family: "Noto Sans Tamil", sans-serif;
+  font-size: 19px;
+  color: #38342c;
+  font-weight: 700;
+}
+
+.logo-name span {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #9a8058;
+  font-weight: 700;
+}
+
+
+/* USER PROFILE */
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  margin: 22px 0 30px;
+  padding: 12px 10px;
+
+  background: #f8f6f1;
+  border: 1px solid #efebe2;
+  border-radius: 8px;
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+
+  border-radius: 50%;
+  background: #e9dfce;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #92764c;
+  flex-shrink: 0;
+}
+
+.user-details h3 {
+  font-size: 13px;
+  color: #38352f;
+  font-weight: 650;
+}
+
+.user-details span {
+  display: block;
+  margin-top: 4px;
+
+  font-family: "Noto Sans Tamil", sans-serif;
+  font-size: 10px;
+  color: #928a7e;
+}
+
+
+/* NAVIGATION */
+
+.sidebar-label {
+  display: block;
+
+  padding-left: 10px;
+  margin-bottom: 12px;
+
+  color: #aaa398;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sidebar-menu-item {
+  width: 100%;
+  min-height: 53px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 8px 11px;
+
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+
+  color: #77736b;
+  text-align: left;
+
+  font-family: inherit;
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.sidebar-menu-item:hover {
+  background: #f8f6f1;
+  color: #94764c;
+}
+
+.sidebar-menu-item.active {
+  background: #f1eadf;
+  color: #886b40;
+}
+
+.sidebar-menu-item.active::before {
+  content: "";
+  position: absolute;
+}
+
+.menu-item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.menu-tamil {
+  font-family: "Noto Sans Tamil", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.menu-english {
+  font-size: 11px;
+  color: #99938a;
+}
+
+.sidebar-menu-item.active .menu-english {
+  color: #927b59;
+}
+
+.notification-dot {
+  width: 7px;
+  height: 7px;
+
+  background: #c47d62;
+  border-radius: 50%;
+
+  margin-left: auto;
+}
+
+
+/* BOTTOM */
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid #efede8;
+}
+
+.voice-assistant-button {
+  width: 100%;
+  min-height: 51px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 9px 11px;
+
+  border: 1px solid #e9e1d3;
+  border-radius: 7px;
+
+  background: #f8f5ef;
+  color: #8e724a;
+
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.voice-assistant-button div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.voice-assistant-button span {
+  font-family: "Noto Sans Tamil", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.voice-assistant-button small {
+  font-size: 10px;
+  color: #958b7d;
+}
+
+.voice-assistant-button:hover {
+  background: #f0e9dc;
+}
+
+
+/* LOGOUT */
+
+.sidebar-logout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  height: 45px;
+
+  padding: 0 11px;
+  margin-top: 12px;
+
+  border: none;
+  background: transparent;
+
+  color: #9b6256;
+  font-size: 12px;
+  font-family: inherit;
+
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.sidebar-logout:hover {
+  background: #faf1ee;
+}
+
+
+/* FOOTER */
+
+.sidebar-footer {
+  text-align: center;
+  color: #b0aaa0;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  padding-top: 13px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+
+  .citizen-sidebar {
+    width: 220px;
+    min-width: 220px;
+    padding: 20px 12px;
+  }
+
+}
