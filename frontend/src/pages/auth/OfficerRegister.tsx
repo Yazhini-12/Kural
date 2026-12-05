@@ -6,6 +6,8 @@ import {
     Eye, EyeOff, ArrowLeft, BadgeCheck
 } from "lucide-react";
 import "./Registration.css";
+import KuralLogo from "../../components/common/KuralLogo";
+import VoiceToggle from "../../components/common/VoiceToggle";
 
 function OfficerRegister() {
     const navigate = useNavigate();
@@ -98,10 +100,8 @@ function OfficerRegister() {
                     Back
                 </button>
 
-                <h2 className="registration-logo">
-                    குறள் <span>|</span> Kural
-                </h2>
-
+                <KuralLogo />
+                <VoiceToggle />
             </header>
 
             <main className="registration-main">

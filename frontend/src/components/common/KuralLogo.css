@@ -1,0 +1,49 @@
+
+.kural-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.kural-logo-symbol {
+    position: relative;
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid #800020;
+    border-radius: 50%;
+    color: #800020;
+    font-family: "Noto Sans Tamil", sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.kural-logo-symbol::before {
+    content: "";
+    position: absolute;
+    width: 39px;
+    height: 39px;
+    border: 1px solid #800020;
+    border-radius: 50%;
+}
+
+.kural-logo-symbol span {
+    position: relative;
+    z-index: 1;
+    color: #800020;
+}
+
+.kural-logo-name h2 {
+    margin: 0;
+    color: #800020;
+    font-size: 22px;
+}
+
+.kural-logo-name span {
+    color: #800020;
+    font-size: 11px;
+    letter-spacing: 3px;
+}

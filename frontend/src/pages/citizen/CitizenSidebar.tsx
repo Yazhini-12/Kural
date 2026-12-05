@@ -1,173 +1,200 @@
 
-import React from "react";
 import {
-  LayoutDashboard,
-  UserRound,
-  FileCheck,
-  Files,
-  FolderOpen,
-  Bell,
-  Settings,
-  Volume2,
-  LogOut
+    LayoutDashboard,
+    UserRound,
+    FileCheck,
+    Files,
+    FolderOpen,
+    Bell,
+    Settings,
+    Volume2,
+    LogOut,
+    X
 } from "lucide-react";
+import KuralLogo from "../../components/common/KuralLogo";
 
+import { useState } from "react";
 import "./CitizenSidebar.css";
 
-function CitizenSidebar() {
+type CitizenSidebarProps = {
+    isOpen: boolean;
+    onClose: () => void;
+};
 
-  const menuItems = [
-    {
-      title: "முகப்பு",
-      subtitle: "Dashboard",
-      icon: LayoutDashboard
-    },
-    {
-      title: "சுயவிவரம்",
-      subtitle: "My Profile",
-      icon: UserRound
-    },
-    {
-      title: "விண்ணப்பங்கள்",
-      subtitle: "Applied Applications",
-      icon: FileCheck
-    },
-    {
-      title: "படிவங்கள்",
-      subtitle: "Form Templates",
-      icon: Files
-    },
-    {
-      title: "ஆவணங்கள்",
-      subtitle: "My Documents",
-      icon: FolderOpen
-    },
-    {
-      title: "அறிவிப்புகள்",
-      subtitle: "Notifications",
-      icon: Bell
-    },
-    {
-      title: "அமைப்புகள்",
-      subtitle: "Settings",
-      icon: Settings
-    }
-  ];
+function CitizenSidebar({ isOpen, onClose }: CitizenSidebarProps) {
 
-  return (
-    <aside className="citizen-sidebar">
+    const [activeItem, setActiveItem] = useState("Dashboard");
 
-      {/* LOGO */}
-      <div className="sidebar-logo">
+    const menuItems = [
+        {
+            title: "முகப்பு",
+            subtitle: "Dashboard",
+            icon: LayoutDashboard
+        },
+        {
+            title: "சுயவிவரம்",
+            subtitle: "My Profile",
+            icon: UserRound
+        },
+        {
+            title: "விண்ணப்பங்கள்",
+            subtitle: "Applied Applications",
+            icon: FileCheck
+        },
+        {
+            title: "படிவங்கள்",
+            subtitle: "Form Templates",
+            icon: Files
+        },
+        {
+            title: "ஆவணங்கள்",
+            subtitle: "My Documents",
+            icon: FolderOpen
+        },
+        {
+            title: "அறிவிப்புகள்",
+            subtitle: "Notifications",
+            icon: Bell
+        },
+        {
+            title: "அமைப்புகள்",
+            subtitle: "Settings",
+            icon: Settings
+        }
+    ];
 
-        <div className="logo-symbol">
-          கு
-        </div>
+    return (
+        <>
+            {isOpen && (
+                <button
+                    className="sidebar-overlay"
+                    onClick={onClose}
+                    aria-label="Close navigation menu"
+                />
+            )}
 
-        <div className="logo-name">
-          <h2>குறள்</h2>
-          <span>KURAL</span>
-        </div>
+            <aside className={`citizen-sidebar ${isOpen ? "sidebar-open" : ""}`}>
 
-      </div>
+                {/* LOGO */}
 
+                <div className="sidebar-logo">
 
-      {/* CITIZEN PROFILE */}
-      <div className="sidebar-user">
+                    <KuralLogo />
 
-        <div className="user-avatar">
-          <UserRound size={23} />
-        </div>
+                    <button
+                        className="sidebar-close"
+                        onClick={onClose}
+                        aria-label="Close sidebar"
+                        type="button"
+                    >
+                        <X size={21} />
+                    </button>
 
-        <div className="user-details">
-          <h3>Citizen Name</h3>
-          <span>குடிமக்கள் · Citizen</span>
-        </div>
-
-      </div>
-
-
-      {/* NAVIGATION */}
-      <nav className="sidebar-navigation">
-
-        <span className="sidebar-label">
-          MAIN MENU
-        </span>
-
-        <div className="sidebar-menu">
-
-          {menuItems.map((item, index) => {
-
-            const Icon = item.icon;
-
-            return (
-              <button
-                key={index}
-                className={`sidebar-menu-item ${
-                  index === 0 ? "active" : ""
-                }`}
-                type="button"
-              >
-
-                <Icon size={19} strokeWidth={1.8} />
-
-                <div className="menu-item-text">
-                  <span className="menu-tamil">
-                    {item.title}
-                  </span>
-
-                  <span className="menu-english">
-                    {item.subtitle}
-                  </span>
                 </div>
 
-                {index === 5 && (
-                  <span className="notification-dot"></span>
-                )}
+                {/* USER PROFILE */}
 
-              </button>
-            );
+                <div className="sidebar-user">
 
-          })}
+                    <div className="user-avatar">
+                        <UserRound size={23} />
+                    </div>
 
-        </div>
+                    <div className="user-details">
+                        <h3>Citizen Name</h3>
+                        <span>குடிமக்கள் · Citizen</span>
+                    </div>
 
-      </nav>
+                </div>
 
+                {/* NAVIGATION */}
 
-      {/* BOTTOM ACTIONS */}
-      <div className="sidebar-bottom">
+                <nav className="sidebar-navigation">
 
-        <button
-          className="voice-assistant-button"
-          type="button"
-        >
-          <Volume2 size={19} strokeWidth={1.8} />
+                    <span className="sidebar-label">
+                        MAIN MENU
+                    </span>
 
-          <div>
-            <span>குரல் உதவி</span>
-            <small>Voice Assistant</small>
-          </div>
-        </button>
+                    <div className="sidebar-menu">
 
+                        {menuItems.map((item) => {
 
-        <button
-          className="sidebar-logout"
-          type="button"
-        >
-          <LogOut size={19} />
+                            const Icon = item.icon;
+                            const isActive = activeItem === item.subtitle;
 
-          <span>வெளியேறு · Logout</span>
-        </button>
+                            return (
+                                <button
+                                    key={item.subtitle}
+                                    type="button"
+                                    className={`sidebar-menu-item ${isActive ? "active" : ""}`}
+                                    onClick={() => {
+                                        setActiveItem(item.subtitle);
+                                        onClose();
+                                    }}
+                                >
 
-        <div className="sidebar-footer">
-          KURAL © 2026
-        </div>
+                                    <Icon size={19} strokeWidth={1.8} />
 
-      </div>
+                                    <div className="menu-item-text">
 
-    </aside>
-  );
+                                        <span className="menu-tamil">
+                                            {item.title}
+                                        </span>
+
+                                        <span className="menu-english">
+                                            {item.subtitle}
+                                        </span>
+
+                                    </div>
+
+                                    {item.subtitle === "Notifications" && (
+                                        <span className="notification-dot" />
+                                    )}
+
+                                </button>
+                            );
+
+                        })}
+
+                    </div>
+
+                </nav>
+
+                {/* BOTTOM ACTIONS */}
+
+                <div className="sidebar-bottom">
+
+                    <button
+                        className="voice-assistant-button"
+                        type="button"
+                        onClick={onClose}
+                    >
+                        <Volume2 size={19} />
+
+                        <div>
+                            <span>குரல் உதவி</span>
+                            <small>Voice Assistant</small>
+                        </div>
+
+                    </button>
+
+                    <button
+                        className="sidebar-logout"
+                        type="button"
+                    >
+                        <LogOut size={19} />
+                        <span>வெளியேறு · Logout</span>
+                    </button>
+
+                    <div className="sidebar-footer">
+                        KURAL © 2026
+                    </div>
+
+                </div>
+
+            </aside>
+        </>
+    );
 }
 
 export default CitizenSidebar;

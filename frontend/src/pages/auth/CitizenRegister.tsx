@@ -2,6 +2,8 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { UserRound, Phone, Lock, Eye, EyeOff, ArrowLeft } from "lucide-react";
+import VoiceToggle from "../../components/common/VoiceToggle";
+import KuralLogo from "../../components/common/KuralLogo";
 import "./Registration.css";
 
 function CitizenRegister() {
@@ -93,9 +95,8 @@ function CitizenRegister() {
                     Back
                 </button>
 
-                <h2 className="registration-logo">
-                    குறள் <span>|</span> Kural
-                </h2>
+                <KuralLogo />
+                <VoiceToggle />
             </header>
 
             <main className="registration-main">

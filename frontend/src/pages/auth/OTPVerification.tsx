@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { ShieldCheck, ArrowLeft, Smartphone } from "lucide-react";
 import "./Registration.css";
+import VoiceToggle from "../../components/common/VoiceToggle";
 
 function OTPVerification() {
     const navigate = useNavigate();
@@ -126,6 +127,7 @@ function OTPVerification() {
                 <h2 className="registration-logo">
                     குறள் <span>|</span> Kural
                 </h2>
+                <VoiceToggle />
 
             </header>
 

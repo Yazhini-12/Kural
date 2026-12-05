@@ -3,6 +3,8 @@ import './App.css';
 
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
+import { VoiceProvider } from "./context/VoiceContext";
+
 // Public Pages
 import LandingPage from './pages/public/LandingPage';
 
@@ -16,64 +18,56 @@ import OTPVerification from "./pages/auth/OTPVerification";
 // Citizen Dashboard
 import CitizenDashboard from "./pages/citizen/CitizenDashboard";
 
-
 function App() {
 
     return (
+        <VoiceProvider>
 
-        <BrowserRouter>
+            <BrowserRouter>
 
-            <Routes>
+                <Routes>
 
-                {/* Landing Page */}
+                    <Route
+                        path="/"
+                        element={<LandingPage />}
+                    />
 
-                <Route
-                    path="/"
-                    element={<LandingPage />}
-                />
+                    <Route
+                        path="/citizen-login"
+                        element={<CitizenLogin />}
+                    />
 
+                    <Route
+                        path="/officer-login"
+                        element={<OfficerLogin />}
+                    />
 
-                {/* Authentication Pages */}
+                    <Route
+                        path="/citizen-register"
+                        element={<CitizenRegister />}
+                    />
 
-                <Route
-                    path="/citizen-login"
-                    element={<CitizenLogin />}
-                />
+                    <Route
+                        path="/officer-register"
+                        element={<OfficerRegister />}
+                    />
 
-                <Route
-                    path="/officer-login"
-                    element={<OfficerLogin />}
-                />
+                    <Route
+                        path="/otp-verification"
+                        element={<OTPVerification />}
+                    />
 
-                <Route
-                    path="/citizen-register"
-                    element={<CitizenRegister />}
-                />
+                    <Route
+                        path="/citizen-dashboard"
+                        element={<CitizenDashboard />}
+                    />
 
-                <Route
-                    path="/officer-register"
-                    element={<OfficerRegister />}
-                />
+                </Routes>
 
-                <Route
-                    path="/otp-verification"
-                    element={<OTPVerification />}
-                />
+            </BrowserRouter>
 
-
-                {/* Citizen Dashboard */}
-
-                <Route
-                    path="/citizen-dashboard"
-                    element={<CitizenDashboard />}
-                />
-
-            </Routes>
-
-        </BrowserRouter>
-
+        </VoiceProvider>
     );
-
 }
 
 export default App;

@@ -1,416 +1,560 @@
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
+/* MAIN DASHBOARD */
+.document-logo {
+    /* Keep the existing dimensions and layout */
+    color: #800020;
+}
 .citizen-dashboard {
-  display: flex;
-  width: 100%;
-  min-height: 100vh;
-  background: #f8f7f4;
-  font-family: "Inter", "Noto Sans Tamil", sans-serif;
-}
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
 
-/* RIGHT CONTENT */
+    background: #FFF8F0;
+
+    font-family: "Inter", "Noto Sans Tamil", sans-serif;
+}
 
 .citizen-main {
-  flex: 1;
-  min-width: 0;
-  min-height: 100vh;
-  padding: 35px 40px;
-  overflow-x: hidden;
+    flex: 1;
+    min-width: 0;
+    min-height: 100vh;
+
+    padding: 20px 40px 40px;
+
+    background: #F7F0E5;
+    overflow-x: hidden;
 }
 
+/* TOP BAR */
+
+.dashboard-topbar {
+    min-height: 48px;
+    margin-bottom: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.dashboard-topbar-title {
+    color: #800020;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.dashboard-menu-button {
+    display: none;
+
+    width: 42px;
+    height: 42px;
+
+    justify-content: center;
+    align-items: center;
+
+    border: 1px solid #E6D6C0;
+    border-radius: 7px;
+
+    background: #FFF8F0;
+    color: #800020;
+
+    cursor: pointer;
+}
 
 /* WELCOME SECTION */
 
 .welcome-section {
-  width: 100%;
-  min-height: 210px;
-  padding: 35px 40px;
+    width: 100%;
+    min-height: 210px;
 
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+    padding: 35px 40px;
 
-  background: #f0e9dc;
-  border: 1px solid #e8decd;
-  border-radius: 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 
-  overflow: hidden;
+    background: #EB6C12;
+    border: 1px solid #D45B0B;
+    border-radius: 11px;
+
+    overflow: hidden;
 }
 
 .welcome-text {
-  max-width: 600px;
+    max-width: 600px;
 }
 
 .welcome-label {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  color: #98794e;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    color: #800020;
 }
 
 .welcome-text h1 {
-  margin-top: 17px;
-  font-family: "Noto Sans Tamil", sans-serif;
-  font-size: 30px;
-  font-weight: 650;
-  color: #302c25;
+    margin-top: 17px;
+
+    font-family: "Noto Sans Tamil", sans-serif;
+    font-size: 30px;
+    font-weight: 650;
+
+    color: #FFFFFF;
 }
 
 .welcome-text p {
-  max-width: 510px;
-  margin-top: 12px;
-  color: #746c60;
-  font-size: 13px;
-  line-height: 1.9;
+    max-width: 510px;
+    margin-top: 12px;
+
+    color: #FFF8F0;
+    font-size: 13px;
+    line-height: 1.9;
 }
 
+/* WELCOME LOGO */
+
+/* WELCOME LOGO */
+
 .welcome-art {
-  width: 145px;
-  height: 145px;
-  flex-shrink: 0;
+    width: 145px;
+    height: 145px;
+    flex-shrink: 0;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-  border: 1px solid #cbb99c;
-  border-radius: 50%;
+    border: 1px solid #800020;
+    border-radius: 50%;
 }
 
 .welcome-circle {
-  width: 105px;
-  height: 105px;
+    width: 105px;
+    height: 105px;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-  border: 1px solid #b49a70;
-  border-radius: 50%;
+    border: 1px solid #800020;
+    border-radius: 50%;
 
-  color: #927344;
-  font-family: "Noto Sans Tamil", sans-serif;
-  font-size: 43px;
-  font-weight: 700;
+    color: #800020;
+
+    font-family: "Noto Sans Tamil", sans-serif;
+    font-size: 43px;
+    font-weight: 700;
 }
 
+.welcome-circle span {
+    color: #800020;
+}
 
 /* FORMS SECTION */
 
 .forms-section {
-  margin-top: 40px;
+    margin-top: 40px;
 }
 
 .forms-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 15px;
 }
 
 .forms-label {
-  color: #a18459;
-  font-family: "Noto Sans Tamil", sans-serif;
-  font-size: 12px;
-  font-weight: 600;
+    color: #800020;
+
+    font-family: "Noto Sans Tamil", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
 }
 
 .forms-heading h2 {
-  margin-top: 7px;
-  font-size: 25px;
-  font-weight: 650;
-  color: #302e29;
+    margin-top: 7px;
+
+    font-size: 25px;
+    font-weight: 650;
+
+    color: #292929;
 }
 
 .forms-heading p {
-  margin-top: 8px;
-  font-size: 13px;
-  color: #89847b;
+    margin-top: 8px;
+
+    font-size: 13px;
+    color: #746B63;
 }
+
+/* TOTAL FORMS */
 
 .total-forms {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
 
-  padding: 9px 13px;
+    padding: 9px 13px;
 
-  background: #fff;
-  border: 1px solid #e9e4dc;
-  border-radius: 7px;
+    background: #FFF8F0;
+    border: 1px solid #E6D6C0;
+    border-radius: 7px;
 
-  color: #766b59;
-  font-size: 12px;
+    color: #800020;
+    font-size: 12px;
 }
-
 
 /* FORM GRID */
 
 .forms-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  margin-top: 27px;
-}
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 
+    gap: 24px;
+    margin-top: 27px;
+}
 
 /* FORM CARD */
 
 .form-card {
-  min-width: 0;
-  background: #fff;
-  border: 1px solid #ebe7df;
-  border-radius: 10px;
-  overflow: hidden;
+    min-width: 0;
 
-  transition: transform 0.2s ease,
-              box-shadow 0.2s ease;
+    background: #FFF8F0;
+    border: 1px solid #E8DCCB;
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
 }
 
 .form-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 22px rgba(45, 38, 27, 0.08);
-}
+    transform: translateY(-4px);
+    border-color: #800020;
 
+    box-shadow: 0 8px 22px rgba(48,43,39,0.10);
+}
 
 /* FORM COVER */
 
 .form-cover {
-  height: 190px;
-  position: relative;
+    height: 190px;
+    position: relative;
 
-  display: flex;
-  justify-content: center;
-  align-items: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .form-cover.peach {
-  background: #f3e8dc;
+    background: #F0DFCC;
 }
 
 .form-cover.rose {
-  background: #f3e5e8;
+    background: #F0DEDD;
 }
 
 .form-cover.blue {
-  background: #e4ebf1;
+    background: #E2E5E5;
 }
 
 .form-cover.green {
-  background: #e6ebe2;
+    background: #E4E8D9;
 }
 
 .cover-header {
-  position: absolute;
-  top: 15px;
-  left: 17px;
-  right: 17px;
+    position: absolute;
 
-  display: flex;
-  justify-content: space-between;
+    top: 15px;
+    left: 17px;
+    right: 17px;
 
-  color: #786d5c;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1px;
+    display: flex;
+    justify-content: space-between;
+
+    color: #800020;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
 }
 
-
-/* DOCUMENT PREVIEW */
+/* DOCUMENT */
 
 .cover-document {
-  width: 125px;
-  height: 150px;
-  padding: 11px;
+    width: 125px;
+    height: 150px;
 
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+    padding: 11px;
 
-  background: #fff;
-  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background: #FFF8F0;
+
+    box-shadow: 0 5px 16px rgba(48,43,39,0.12);
 }
 
 .document-logo {
-  width: 26px;
-  height: 26px;
+    width: 26px;
+    height: 26px;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-  border: 1px solid #b49a70;
-  border-radius: 50%;
+    border: 1px solid #800020;
+    border-radius: 50%;
 
-  color: #927344;
-  font-family: "Noto Sans Tamil", sans-serif;
-  font-size: 12px;
-  font-weight: 700;
+    color: #800020;
+
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .document-lines {
-  width: 70%;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-top: 8px;
+    width: 70%;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+    margin-top: 8px;
 }
 
 .document-lines span {
-  height: 2px;
-  background: #e8e4dc;
-  border-radius: 2px;
+    height: 2px;
+    background: #E6D6C0;
+    border-radius: 2px;
 }
 
 .document-lines span:nth-child(2) {
-  width: 75%;
-  align-self: center;
+    width: 75%;
+    align-self: center;
 }
 
 .document-icon {
-  margin-top: 11px;
-  color: #b29a75;
+    margin-top: 11px;
+    color: #800020;
 }
 
 .document-fields {
-  width: 80%;
-  margin-top: auto;
+    width: 80%;
+    margin-top: auto;
 
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
 }
 
 .document-fields span {
-  height: 1px;
-  width: 100%;
-  background: #e7e2d9;
+    height: 1px;
+    width: 100%;
+    background: #E6D6C0;
 }
 
 .cover-number {
-  position: absolute;
-  right: 18px;
-  bottom: 12px;
+    position: absolute;
+    right: 18px;
+    bottom: 12px;
 
-  color: rgba(90, 75, 55, 0.45);
-  font-size: 12px;
-  font-weight: 600;
+    color: #800020;
+    font-size: 12px;
+    font-weight: 600;
 }
-
 
 /* FORM DETAILS */
 
 .form-details {
-  padding: 21px 22px 22px;
+    padding: 21px 22px 22px;
 }
 
 .form-number {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.2px;
-  color: #a18459;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+
+    color: #800020;
 }
 
 .form-details h3 {
-  margin-top: 11px;
+    margin-top: 11px;
 
-  color: #302e29;
-  font-family: "Noto Sans Tamil", sans-serif;
-  font-size: 16px;
-  font-weight: 650;
-  line-height: 1.8;
+    color: #292929;
+
+    font-family: "Noto Sans Tamil", sans-serif;
+    font-size: 16px;
+    font-weight: 650;
+    line-height: 1.8;
 }
 
 .form-details h4 {
-  margin-top: 5px;
+    margin-top: 5px;
 
-  color: #625d54;
-  font-size: 13px;
-  font-weight: 550;
+    color: #65594E;
+    font-size: 13px;
+    font-weight: 550;
 }
 
 .form-details p {
-  min-height: 38px;
-  margin-top: 10px;
+    min-height: 38px;
+    margin-top: 10px;
 
-  color: #8b867d;
-  font-size: 12px;
-  line-height: 1.7;
+    color: #746B63;
+
+    font-size: 12px;
+    line-height: 1.7;
 }
-
 
 /* APPLY BUTTON */
 
 .apply-button {
-  width: 100%;
-  height: 42px;
-  margin-top: 17px;
-  padding: 0 13px;
+    width: 100%;
+    min-height: 42px;
 
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+    margin-top: 17px;
+    padding: 0 13px;
 
-  border: 1px solid #e8e2d8;
-  border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 
-  background: #f8f6f2;
-  color: #8b806e;
+    border: 1px solid #E6D6C0;
+    border-radius: 6px;
 
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 600;
+    background: #F4E8D9;
+    color: #800020;
 
-  cursor: not-allowed;
+    font-family: "Noto Sans Tamil", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: not-allowed;
 }
 
-
-/* RESPONSIVE */
+/* TABLET */
 
 @media (max-width: 1050px) {
 
-  .citizen-main {
-    padding: 28px 25px;
-  }
+    .citizen-main {
+        padding: 20px 25px 35px;
+    }
 
-  .forms-grid {
-    gap: 18px;
-  }
+    .forms-grid {
+        gap: 18px;
+    }
 
 }
 
-@media (max-width: 750px) {
+/* MOBILE AND TABLET */
 
-  .citizen-main {
-    padding: 20px 15px;
-  }
+@media (max-width: 900px) {
 
-  .welcome-section {
-    padding: 25px 20px;
-  }
+    .dashboard-menu-button {
+        display: flex;
+        flex-shrink: 0;
+    }
 
-  .welcome-text h1 {
-    font-size: 23px;
-  }
+    .citizen-main {
+        width: 100%;
+        padding: 18px 22px 30px;
+    }
 
-  .welcome-art {
-    display: none;
-  }
+    .dashboard-topbar {
+        margin-bottom: 17px;
+    }
 
-  .forms-grid {
-    grid-template-columns: 1fr;
-  }
+}
 
-  .forms-heading h2 {
-    font-size: 21px;
-  }
+/* SMALLER SCREENS */
 
-  .total-forms {
-    display: none;
-  }
+@media (max-width: 650px) {
+
+    .citizen-main {
+        padding: 14px 15px 25px;
+    }
+
+    .welcome-section {
+        min-height: 190px;
+        padding: 27px 22px;
+    }
+
+    .welcome-text h1 {
+        font-size: 23px;
+    }
+
+    .welcome-text p {
+        font-size: 12px;
+    }
+
+    .welcome-art {
+        display: none;
+    }
+
+    .forms-section {
+        margin-top: 30px;
+    }
+
+    .forms-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .forms-heading h2 {
+        font-size: 21px;
+    }
+
+    .forms-heading p {
+        font-size: 12px;
+    }
+
+    .total-forms {
+        display: none;
+    }
+
+}
+
+/* VERY SMALL MOBILE */
+
+@media (max-width: 380px) {
+
+    .dashboard-topbar-title {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .welcome-section {
+        padding: 23px 17px;
+    }
+
+    .welcome-text h1 {
+        font-size: 20px;
+    }
+
+    .form-details {
+        padding: 18px 15px;
+    }
+
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .form-card {
+        transition: none;
+    }
 
 }

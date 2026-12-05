@@ -1,0 +1,46 @@
+
+.voice-toggle {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #800020;
+    border-radius: 50%;
+
+    background: #FFF8F0;
+    color: #800020;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+    z-index: 5;
+}
+
+.voice-toggle:hover {
+    background: #800020;
+    color: #FFFFFF;
+}
+
+.voice-toggle:focus-visible {
+    outline: 3px solid #D4A373;
+    outline-offset: 3px;
+}
+
+.voice-toggle.muted {
+    background: #302B27;
+    color: #FFF8F0;
+}
+
+@media (max-width: 480px) {
+    .voice-toggle {
+        width: 39px;
+        height: 39px;
+    }
+}

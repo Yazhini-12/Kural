@@ -2,6 +2,8 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Eye, EyeOff, UserRound, ArrowLeft } from "lucide-react";
+import VoiceToggle from "../../components/common/VoiceToggle";
+import KuralLogo from "../../components/common/KuralLogo";
 import "./Login.css";
 
 function CitizenLogin() {
@@ -12,95 +14,124 @@ function CitizenLogin() {
     const [password, setPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
 
+    const handleLogin = (e: FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
 
-const handleLogin = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+        const phoneRegex = /^[6-9]\d{9}$/;
 
-    // Backend authentication will be added later.
-    console.log("Citizen login submitted");
+        if (!phoneRegex.test(mobile)) {
+            alert("Enter a valid 10-digit mobile number");
+            return;
+        }
 
-    // Navigate to Citizen Dashboard
-    navigate("/citizen-dashboard");
-};
+        if (!password.trim()) {
+            alert("Please enter your password");
+            return;
+        }
 
+        // Backend authentication will be added later.
+        console.log("Citizen login submitted", { mobile });
+
+        navigate("/citizen-dashboard");
+    };
 
     return (
         <div className="login-page">
 
-            <header className="login-header">
+            {/* Header */}
+            
+<header className="login-header">
 
-                <button
-                    className="back-button"
-                    onClick={() => navigate("/")}
-                    type="button"
-                >
-                    <ArrowLeft size={19} />
-                    <span>Back</span>
-                </button>
+    <button
+        className="back-button"
+        type="button"
+        onClick={() => navigate("/")}
+    >
+        <ArrowLeft size={17} />
+        Back
+    </button>
 
-                <div className="login-logo">
-                    <h2>குறள் <span>|</span> Kural</h2>
-                </div>
+    <KuralLogo />
 
-            </header>
+    <VoiceToggle />
+
+</header>
 
 
+            {/* Main Content */}
             <main className="login-main">
 
                 <section className="login-card">
 
+                    {/* Login Heading */}
                     <div className="login-title">
 
                         <div className="login-icon">
-                            <UserRound size={30} />
+                            <UserRound size={27} />
                         </div>
 
                         <h1>குடிமக்கள் உள்நுழைவு</h1>
+
                         <h2>Citizen Login</h2>
 
-                        <p>உங்கள் கணக்கில் உள்நுழையவும்</p>
-                        <span>Login to access government services</span>
+                        <p>
+                            Login to access government services.
+                        </p>
 
                     </div>
 
-
+                    {/* Login Form */}
                     <form onSubmit={handleLogin}>
 
-                        <div className="login-input-group">
+                        {/* Mobile Number */}
+                        <div className="login-form-group">
 
-                            <label>
-                                கைபேசி எண்
-                                <span> | Mobile Number</span>
+                            <label htmlFor="mobile">
+                                கைபேசி எண் | Mobile Number
                             </label>
 
-                            <input
-                                type="tel"
-                                placeholder="Enter your mobile number"
-                                value={mobile}
-                                onChange={(e) => setMobile(e.target.value)}
-                                pattern="[0-9]{10}"
-                                maxLength={10}
-                                autoComplete="tel"
-                                required
-                            />
+                            <div className="login-input-wrapper">
+
+                                <input
+                                    id="mobile"
+                                    type="tel"
+                                    name="mobile"
+                                    placeholder="10-digit mobile number"
+                                    value={mobile}
+                                    onChange={(e) =>
+                                        setMobile(
+                                            e.target.value
+                                                .replace(/\D/g, "")
+                                                .slice(0, 10)
+                                        )
+                                    }
+                                    maxLength={10}
+                                    inputMode="numeric"
+                                    autoComplete="tel-national"
+                                    required
+                                />
+
+                            </div>
 
                         </div>
 
+                        {/* Password */}
+                        <div className="login-form-group">
 
-                        <div className="login-input-group">
-
-                            <label>
-                                கடவுச்சொல்
-                                <span> | Password</span>
+                            <label htmlFor="password">
+                                கடவுச்சொல் | Password
                             </label>
 
-                            <div className="password-wrapper">
+                            <div className="login-input-wrapper password-wrapper">
 
                                 <input
+                                    id="password"
                                     type={showPassword ? "text" : "password"}
                                     placeholder="Enter your password"
                                     value={password}
-                                    onChange={(e) => setPassword(e.target.value)}
+                                    onChange={(e) =>
+                                        setPassword(e.target.value)
+                                    }
                                     autoComplete="current-password"
                                     required
                                 />
@@ -108,8 +139,14 @@ const handleLogin = (e: FormEvent<HTMLFormElement>) => {
                                 <button
                                     type="button"
                                     className="password-toggle"
-                                    onClick={() => setShowPassword(!showPassword)}
-                                    aria-label="Toggle password visibility"
+                                    onClick={() =>
+                                        setShowPassword(!showPassword)
+                                    }
+                                    aria-label={
+                                        showPassword
+                                            ? "Hide password"
+                                            : "Show password"
+                                    }
                                 >
                                     {showPassword
                                         ? <EyeOff size={19} />
@@ -121,15 +158,17 @@ const handleLogin = (e: FormEvent<HTMLFormElement>) => {
 
                         </div>
 
-
+                        {/* Forgot Password */}
                         <div className="forgot-password">
+
                             <Link to="/forgot-password">
                                 கடவுச்சொல்லை மறந்துவிட்டீர்களா?
                                 <span> | Forgot Password?</span>
                             </Link>
+
                         </div>
 
-
+                        {/* Login Button */}
                         <button
                             type="submit"
                             className="login-submit"
@@ -137,13 +176,13 @@ const handleLogin = (e: FormEvent<HTMLFormElement>) => {
                             உள்நுழைய | Login
                         </button>
 
-
+                        {/* Register Link */}
                         <div className="register-link">
 
                             <p>புதிய பயனரா? | New User?</p>
 
                             <Link to="/citizen-register">
-                                கணக்கை உருவாக்கவும் | Create Account
+                                Create Account
                             </Link>
 
                         </div>
@@ -154,13 +193,16 @@ const handleLogin = (e: FormEvent<HTMLFormElement>) => {
 
             </main>
 
-
+            {/* Footer */}
             <footer className="login-footer">
+
                 <p>குறள் | Kural</p>
+
                 <span>
                     தமிழ்நாடு அரசு சேவைத் தளம்
                     | Tamil Nadu Government Services Portal
                 </span>
+
             </footer>
 
         </div>

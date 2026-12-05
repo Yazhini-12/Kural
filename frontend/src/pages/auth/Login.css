@@ -1,458 +1,547 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@400;500;600;700;800&display=swap');
-
-/* RESET */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+/* =================================
+   LOGIN PAGE
+================================= */
 
 .login-page {
-    width: 100%;
     min-height: 100vh;
-    min-height: 100svh;
-
     display: flex;
     flex-direction: column;
-
-    padding: 24px 6%;
-
-    background-color: #FFFFFF;
-    font-family: Georgia, 'Times New Roman', serif;
+    background: #FF6900;
+    font-family: "Poppins", "Noto Sans Tamil", sans-serif;
+    color: #333336;
 }
 
-/* HEADER */
+/* =================================
+   HEADER - SAME AS LANDING PAGE
+================================= */
 
 .login-header {
     position: relative;
-
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
 
     width: 100%;
-    min-height: 60px;
+    min-height: 86px;
+    padding: 10px 25px;
+
+    background: #FF6900;
+    border-bottom: 1px solid rgba(128, 0, 32, 0.15);
+
+    box-sizing: border-box;
 }
 
-.login-logo {
+/* Back Button - Left */
+
+.login-header .back-button {
     position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-}
-
-.login-logo h2 {
-    font-family: 'Noto Serif Tamil', Georgia, serif;
-    font-size: 26px;
-    font-weight: 800;
-    color: #292929;
-    white-space: nowrap;
-}
-
-.login-logo span {
-    color: #9E1A1A;
-}
-
-.back-button {
-    position: absolute;
-    left: 0;
+    left: 25px;
+    top: 50%;
+    transform: translateY(-50%);
 
     display: flex;
     align-items: center;
-    gap: 8px;
+    justify-content: center;
+    gap: 5px;
 
-    padding: 8px 0;
+    padding: 8px 12px;
 
-    border: none;
-    background: none;
+    border: 1px solid #800020;
+    border-radius: 6px;
 
-    color: #9E1A1A;
-    font-family: inherit;
-    font-size: 15px;
+    background: #FFF8F0;
+    color: #333336;
+
+    font-size: 13px;
+    font-weight: 500;
 
     cursor: pointer;
+    transition: all 0.2s ease;
 }
 
-.back-button:hover {
-    color: #FF6B00;
+.login-header .back-button:hover {
+    background: #800020;
+    color: #FFFFFF;
 }
 
-/* MAIN CONTENT */
+/* Kural Logo - Center */
+
+.login-header > :nth-child(2) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Voice Toggle - Right Side of Header */
+
+.login-header > :last-child {
+    position: absolute !important;
+    top: 50% !important;
+    right: 25px !important;
+    left: auto !important;
+    bottom: auto !important;
+
+    transform: translateY(-50%) !important;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 10;
+}
+
+/* =================================
+   MAIN CONTENT
+================================= */
 
 .login-main {
     flex: 1;
 
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
 
-    width: 100%;
+    padding: 45px 20px;
 
-    padding: 35px 15px;
+    box-sizing: border-box;
 }
 
-/* LOGIN CARD */
+/* =================================
+   LOGIN CARD
+================================= */
 
 .login-card {
     width: 100%;
-    max-width: 450px;
+    max-width: 490px;
 
     padding: 38px 42px;
 
-    background-color: #FF6B00;
+    background: #FFFFFF;
+    border-radius: 13px;
+    border: none;
 
-    border: 1px solid #D94F00;
-    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(51, 51, 54, 0.06);
 
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.10);
+    box-sizing: border-box;
 }
 
-/* TITLE */
+/* =================================
+   LOGIN TITLE
+================================= */
 
 .login-title {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    text-align: center;
-
-    margin-bottom: 30px;
+    text-align: left;
+    margin-bottom: 32px;
 }
 
 .login-icon {
+    width: 55px;
+    height: 55px;
+
+    margin-bottom: 20px;
+
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
 
-    width: 64px;
-    height: 64px;
+    background: #BDB9B9;
+    color: #333336;
 
-    margin-bottom: 17px;
-
-    border-radius: 50%;
-
-    background-color: #FFF8F0;
-    color: #9E1A1A;
+    border-radius: 12px;
 }
 
 .login-title h1 {
-    font-family: 'Noto Serif Tamil', serif;
-    font-size: 23px;
-    font-weight: 800;
+    margin: 0 0 3px;
 
-    color: #FFFFFF;
+    color: #333336;
+
+    font-size: 19px;
+    font-weight: 600;
 }
 
 .login-title h2 {
-    margin-top: 5px;
+    margin: 0 0 10px;
 
-    font-family: Georgia, serif;
-    font-size: 23px;
+    color: #333336;
 
-    color: #FFF8F0;
+    font-size: 27px;
+    font-weight: 700;
 }
 
 .login-title p {
-    margin-top: 15px;
+    margin: 0;
 
-    font-family: 'Noto Serif Tamil', serif;
-    font-size: 15px;
-
-    color: #FFFFFF;
-}
-
-.login-title > span {
-    margin-top: 5px;
+    color: #777777;
 
     font-size: 13px;
-    color: #FFF8F0;
+    line-height: 1.6;
 }
 
-/* INPUT FIELDS */
+/* =================================
+   FORM GROUP
+================================= */
 
-.login-input-group {
+.login-form-group {
     display: flex;
     flex-direction: column;
-
     gap: 9px;
-    margin-bottom: 21px;
+
+    margin-bottom: 23px;
 }
 
-.login-input-group label {
-    font-family: 'Noto Serif Tamil', Georgia, serif;
-    font-size: 14px;
-    font-weight: 700;
+.login-form-group label {
+    color: #333336;
 
-    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
 }
 
-.login-input-group input {
+/* =================================
+   INPUT FIELDS
+================================= */
+
+.login-input-wrapper {
     width: 100%;
-    height: 47px;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+}
+
+.login-input-wrapper input {
+    width: 100%;
+    height: 49px;
 
     padding: 0 14px;
 
-    border: 1px solid transparent;
-    border-radius: 7px;
+    border: 1px solid #DDDCD5;
+    border-radius: 8px;
 
     outline: none;
 
-    background-color: #FFF8F0;
-    color: #292929;
+    background: #FFFFFF;
+    color: #333336;
 
-    font-family: Georgia, serif;
-    font-size: 14px;
+    font-family: inherit;
+    font-size: 13px;
 
-    transition: border-color 0.2s ease;
+    box-sizing: border-box;
+
+    transition: border 0.2s ease, box-shadow 0.2s ease;
 }
 
-.login-input-group input:focus {
-    border-color: #9E1A1A;
+.login-input-wrapper input::placeholder {
+    color: #999999;
 }
 
-.login-input-group input::placeholder {
-    color: #888888;
+.login-input-wrapper input:focus {
+    border-color: #EB6C12;
+
+    box-shadow: 0 0 0 3px rgba(235, 108, 18, 0.10);
 }
 
-/* PASSWORD */
-
-.password-wrapper {
-    position: relative;
-    width: 100%;
-}
+/* =================================
+   PASSWORD
+================================= */
 
 .password-wrapper input {
-    padding-right: 45px;
+    padding-right: 48px;
 }
 
 .password-toggle {
     position: absolute;
-    top: 50%;
-    right: 13px;
-
-    transform: translateY(-50%);
+    right: 12px;
 
     display: flex;
     align-items: center;
+    justify-content: center;
+
+    padding: 5px;
 
     border: none;
     background: transparent;
 
-    color: #9E1A1A;
+    color: #888888;
+
     cursor: pointer;
 }
 
-/* FORGOT PASSWORD */
+.password-toggle:hover {
+    color: #800020;
+}
+
+/* =================================
+   FORGOT PASSWORD
+================================= */
 
 .forgot-password {
     display: flex;
     justify-content: flex-end;
 
-    margin-top: -7px;
-    margin-bottom: 23px;
-
-    text-align: right;
+    margin-top: -8px;
+    margin-bottom: 24px;
 }
 
 .forgot-password a {
-    font-family: 'Noto Serif Tamil', Georgia, serif;
-    font-size: 12px;
-    line-height: 1.8;
+    color: #333336;
 
-    color: #FFFFFF;
+    font-size: 12px;
     text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+.forgot-password a span {
+    color: #777777;
 }
 
 .forgot-password a:hover {
-    text-decoration: underline;
+    color: #EB6C12;
 }
 
-/* LOGIN BUTTON */
+/* =================================
+   LOGIN BUTTON
+================================= */
 
 .login-submit {
     width: 100%;
-    min-height: 48px;
+    min-height: 49px;
 
     border: none;
     border-radius: 7px;
 
-    background-color: #FFF8F0;
-    color: #9E1A1A;
+    background: #333336;
+    color: #FFFFFF;
 
-    font-family: 'Noto Serif Tamil', Georgia, serif;
-    font-size: 16px;
-    font-weight: 800;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
 
     cursor: pointer;
 
-    transition: background-color 0.2s ease,
-                color 0.2s ease;
+    transition: all 0.25s ease;
 }
 
 .login-submit:hover {
-    background-color: #9E1A1A;
-    color: #FFFFFF;
+    background: #800020;
+
+    box-shadow: 0 4px 12px rgba(51, 51, 54, 0.15);
 }
 
-.login-submit:focus-visible,
-.password-toggle:focus-visible,
-.back-button:focus-visible {
-    outline: 2px solid #FFFFFF;
-    outline-offset: 3px;
+.login-submit:active {
+    transform: scale(0.99);
 }
 
-/* REGISTER */
+/* =================================
+   REGISTER LINK
+================================= */
 
 .register-link {
-    margin-top: 25px;
     text-align: center;
-
-    font-family: 'Noto Serif Tamil', Georgia, serif;
+    margin-top: 24px;
 }
 
 .register-link p {
+    display: inline;
+
+    margin: 0 5px 0 0;
+
+    color: #777777;
     font-size: 13px;
-    color: #FFFFFF;
 }
 
 .register-link a {
-    display: inline-block;
+    color: #333336;
 
-    margin-top: 9px;
+    font-size: 13px;
+    font-weight: 600;
 
-    font-size: 14px;
-    font-weight: 700;
-
-    color: #FFF8F0;
-    text-decoration: underline;
-    text-underline-offset: 4px;
+    text-decoration: none;
 }
 
 .register-link a:hover {
-    color: #FFFFFF;
+    color: #EB6C12;
+    text-decoration: underline;
 }
 
-/* FOOTER */
+/* =================================
+   FOOTER
+================================= */
 
 .login-footer {
-    width: 100%;
-
-    padding: 15px 0;
+    padding: 18px 15px;
 
     text-align: center;
-    color: #555555;
+
+    background: #FF6900;
+
+    border-top: 1px solid rgba(128, 0, 32, 0.12);
 }
 
 .login-footer p {
-    margin-bottom: 5px;
+    margin: 0 0 4px;
 
-    font-family: 'Noto Serif Tamil', serif;
+    color: #800020;
+
+    font-size: 15px;
     font-weight: 700;
 }
 
 .login-footer span {
+    color: #FFF8F0;
     font-size: 11px;
 }
 
-/* TABLET */
+/* =================================
+   TABLET
+================================= */
 
 @media (max-width: 768px) {
 
-    .login-page {
-        padding: 20px 4%;
-    }
-
-    .login-card {
-        max-width: 430px;
-        padding: 34px 32px;
-    }
-
-}
-
-/* MOBILE */
-
-@media (max-width: 480px) {
-
-    .login-page {
-        padding: 15px;
-    }
-
     .login-header {
-        min-height: 55px;
+        min-height: 76px;
+        padding: 10px 20px;
     }
 
-    .login-logo h2 {
-        font-size: 21px;
+    .login-header .back-button {
+        left: 18px;
     }
 
-    .back-button {
-        gap: 4px;
-        font-size: 13px;
-    }
-
-    .back-button span {
-        display: none;
+    .login-header > :last-child {
+        right: 20px !important;
     }
 
     .login-main {
-        padding: 25px 0;
+        padding: 38px 18px;
     }
 
     .login-card {
-        padding: 30px 22px;
-        border-radius: 14px;
-    }
-
-    .login-title h1 {
-        font-size: 19px;
+        max-width: 470px;
+        padding: 34px 32px;
     }
 
     .login-title h2 {
-        font-size: 21px;
+        font-size: 25px;
+    }
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 480px) {
+
+    .login-header {
+        min-height: 70px;
+        padding: 10px 12px;
+        gap: 5px;
     }
 
-    .login-title p {
-        font-size: 13px;
-    }
+    .login-header .back-button {
+        left: 12px;
 
-    .login-title > span {
+        padding: 7px 8px;
+        gap: 4px;
+
         font-size: 11px;
     }
 
-    .login-input-group label {
-        font-size: 12px;
+    .login-header .back-button svg {
+        width: 15px;
+        height: 15px;
     }
 
-    .login-input-group input {
-        height: 45px;
-        font-size: 13px;
+    .login-header > :last-child {
+        right: 12px !important;
     }
 
-    .login-footer span {
-        font-size: 9px;
+    .login-main {
+        padding: 28px 14px;
     }
-
-}
-
-/* SMALL MOBILE */
-
-@media (max-width: 350px) {
 
     .login-card {
-        padding: 26px 17px;
+        padding: 28px 23px;
+        border-radius: 12px;
     }
 
-    .login-logo h2 {
-        font-size: 19px;
+    .login-title {
+        margin-bottom: 27px;
     }
 
     .login-title h1 {
         font-size: 17px;
     }
 
-    .login-input-group label {
+    .login-title h2 {
+        font-size: 23px;
+    }
+
+    .login-title p {
+        font-size: 12px;
+    }
+
+    .login-form-group label {
+        font-size: 12px;
+    }
+
+    .login-input-wrapper input {
+        height: 47px;
+        font-size: 12px;
+    }
+
+    .forgot-password a {
+        font-size: 10px;
+    }
+
+    .login-submit {
+        min-height: 47px;
+        font-size: 13px;
+    }
+
+    .register-link p,
+    .register-link a {
         font-size: 11px;
     }
 
+    .login-footer {
+        padding: 15px 10px;
+    }
+
+    .login-footer span {
+        font-size: 9px;
+    }
+}
+
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 360px) {
+
+    .login-header {
+        padding: 9px 7px;
+    }
+
+    .login-header .back-button {
+        left: 8px;
+        padding: 7px 6px;
+    }
+
+    .login-header > :last-child {
+        right: 8px !important;
+    }
+
+    .login-card {
+        padding: 25px 17px;
+    }
+
+    .login-title h1 {
+        font-size: 15px;
+    }
+
+    .login-title h2 {
+        font-size: 21px;
+    }
 }

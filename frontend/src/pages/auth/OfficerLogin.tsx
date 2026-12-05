@@ -2,6 +2,8 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Eye, EyeOff, Landmark, ArrowLeft } from "lucide-react";
+import VoiceToggle from "../../components/common/VoiceToggle";
+import KuralLogo from "../../components/common/KuralLogo";
 import "./Login.css";
 
 function OfficerLogin() {
@@ -33,9 +35,8 @@ function OfficerLogin() {
                     <span>Back</span>
                 </button>
 
-                <div className="login-logo">
-                    <h2>குறள் <span>|</span> Kural</h2>
-                </div>
+                <KuralLogo />
+                <VoiceToggle />
 
             </header>
 
